@@ -7,9 +7,22 @@ from sklearn.model_selection import GroupShuffleSplit
 
 FEATURES = ['Hour', 'P_J1', 'P_J2', 'P_J3', 'P_J4', 'Flow_Inlet']
 TARGET = 'Fault_Category'
+CSV_FILE = 'dataset/hydraulic_4class_dataset.csv'
 
 os.makedirs('models', exist_ok=True)
-df = pd.read_csv('dataset/hydraulic_4class_dataset.csv')
+if not os.path.exists(CSV_FILE):
+  raise SystemExit(f'Dataset not found: {CSV_FILE}')
+
+df = pd.read_csv(CSV_FILE)
+
+# Cleaning
+n_before = len(df)
+df = df.drop_duplicates().dropna()
+df = df[df['Hour'].between(0, 23)]
+for col in ['P_J1', 'P_J2', 'P_J3', 'P_J4', 'Flow_Inlet']:
+  df = df[df[col] >= 0]
+df = df.reset_index(drop=True)
+print(f'Cleaning: kept {len(df)} of {n_before} rows')
 
 # Split by episode: a whole day is either in train or in test
 splitter = GroupShuffleSplit(n_splits=1, test_size=0.25, random_state=42)

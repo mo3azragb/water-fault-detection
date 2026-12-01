@@ -18,10 +18,10 @@ system validated on real field data.
 
 ```
 wntr_simulator.py     Network model, fault injection, sensor noise
-generate_data.py      Builds the dataset (dataset/hydraulic_4class_dataset.csv)
-train_model.py        Trains and evaluates the model (models/hydraulic_rf_model.pkl)
+train_model.py        Cleans the CSV, trains and evaluates the model
 main_ai_service.py    Live test: runs new simulated days through the model
 inference.py          predict() function for the backend
+dataset/              Simulated dataset (CSV)
 models/               Trained model
 ```
 

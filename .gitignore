@@ -8,9 +8,6 @@ temp.*
 *.rpt
 *.bin
 
-# Generated data (can be recreated with generate_data.py)
-dataset/
-
 # Editor / OS
 .vscode/
 .DS_Store
