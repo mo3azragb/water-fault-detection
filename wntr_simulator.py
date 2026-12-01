@@ -132,7 +132,7 @@ def read_sensors(p_df, f_df, t, rng, noise_p=1.5, noise_f=12.0):
     return max(0.0, p_df.loc[t, node] * PSI_PER_METER + rng.normal(0, noise_p))
   flow = abs(f_df.loc[t, 'P1']) * LMIN_PER_M3S + rng.normal(0, noise_f)
   return {
-      'Hour': int(t) // 3600,
+      'Hour': int(t) // 3600 % 24,
       'P_J1': round(psi('J1'), 2),
       'P_J2': round(psi('J2'), 2),
       'P_J3': round(psi('J3'), 2),

@@ -18,7 +18,7 @@ df = pd.read_csv(CSV_FILE)
 # Cleaning
 n_before = len(df)
 df = df.drop_duplicates().dropna()
-df = df[df['Hour'].between(0, 23)]
+df['Hour'] = df['Hour'] % 24   # hour 24 (end of day) is the same as hour 0
 for col in ['P_J1', 'P_J2', 'P_J3', 'P_J4', 'Flow_Inlet']:
   df = df[df[col] >= 0]
 df = df.reset_index(drop=True)

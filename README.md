@@ -36,7 +36,6 @@ pip install -r requirements.txt
 ## Run
 
 ```
-python generate_data.py        # create the dataset
 python train_model.py          # train + print evaluation
 python main_ai_service.py 3    # live test on 3 new simulated days
 ```
